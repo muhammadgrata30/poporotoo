@@ -1,0 +1,856 @@
+﻿/* ==========================================================================
+   Footer — Photo 1 Architectural Layout + Photo 2 Head Cutout + 5 Live Options
+   Seamlessly shares .atelier-unified-backdrop & portfolio fonts
+   ========================================================================== */
+.gf-root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.gf-curtain-panel {
+  --curtain-top: 0%;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(44px, 6.2vh, 76px);
+  padding-bottom: 0;
+  background: var(--footer-gradient, #070706);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 -48px 120px rgba(0, 0, 0, 0.92);
+  clip-path: inset(var(--curtain-top) 0% 0% 0%);
+  will-change: transform, clip-path;
+}
+
+.gf-curtain-rim {
+  position: absolute;
+  top: 0;
+  left: clamp(24px, 4vw, 60px);
+  right: clamp(24px, 4vw, 60px);
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  z-index: 8;
+}
+
+.gf-shell {
+  position: relative;
+  z-index: 6;
+  flex: 1;
+  max-width: 1760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 3.8vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(26px, 4vh, 48px);
+}
+
+/* TOP HEADER ROW */
+.gf-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: clamp(20px, 3vh, 34px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gf-statement {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.1vw, 3.05rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.gf-statement-accent {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.gf-top-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.gf-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.gf-pill-tag {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  color: #ffffff;
+}
+
+.gf-top-pill:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.gf-top-pill:hover .gf-pill-tag {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* MIDDLE GRID: Left Info Columns + Right Cutout Head */
+.gf-mid-grid {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 72px);
+}
+
+.gf-info-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 68px);
+}
+
+.gf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gf-col-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gf-col-title {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 1.7vw, 1.62rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.gf-col-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.gf-col-addr {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(1.04rem, 1.18vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.64);
+  max-width: 34ch;
+}
+
+.gf-contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gf-contact-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.2s ease, transform 0.25s var(--ease-expo);
+}
+
+.gf-contact-link:hover {
+  color: var(--accent, #d4f019);
+  transform: translateX(4px);
+}
+
+.gf-link-kicker {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.gf-link-val {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(1.14rem, 1.38vw, 1.36rem);
+  font-weight: 500;
+}
+
+.gf-copy-chip {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gf-copy-chip:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Social List */
+.gf-social-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gf-social-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: padding-left 0.25s var(--ease-expo), border-color 0.25s ease, color 0.2s ease;
+}
+
+.gf-social-item:hover {
+  padding-left: 16px;
+  border-color: rgba(255, 255, 255, 0.36);
+  color: var(--accent, #d4f019);
+}
+
+.gf-social-name {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(1.08rem, 1.28vw, 1.26rem);
+  font-weight: 500;
+}
+
+.gf-social-handle {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: clamp(11px, 0.92vw, 12.5px);
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.56);
+  text-align: right;
+}
+
+.gf-social-arrow {
+  font-size: 14px;
+  opacity: 0.78;
+}
+
+/* RIGHT HEAD CUTOUT WIDGET (/grata-head-cutout.png) */
+.gf-right-head {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.gf-head-widget {
+  position: relative;
+  width: clamp(250px, 23.5vw, 360px);
+  aspect-ratio: 4 / 4.7;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.gf-head-aura {
+  position: absolute;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.gf-head-bobble-pivot {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.gf-head-img {
+  position: relative;
+  width: 84%;
+  height: auto;
+  max-height: 86%;
+  object-fit: contain;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.85)) contrast(1.04);
+  will-change: transform;
+}
+
+.gf-head-caption {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* BOTTOM BAR */
+.gf-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.gf-bottom-utils {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gf-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-clock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #d4f019);
+  box-shadow: 0 0 10px var(--accent, #d4f019);
+}
+
+.gf-top-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.25s var(--ease-expo), background 0.2s ease;
+}
+
+.gf-top-btn:hover {
+  background: var(--accent, #d4f019);
+  transform: translateY(-2px);
+}
+
+/* MONUMENTAL WORDMARK ("GRATA" sliced cleanly in half flush at very bottom edge + luminous sheen) */
+.gf-wordmark-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(2.8rem, 9.6vw, 10.6rem);
+  margin-top: clamp(16px, 2.4vh, 28px);
+  margin-bottom: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.gf-wordmark-glow {
+  position: absolute;
+  inset: 0% 8% -35%;
+  background: radial-gradient(
+    ellipse 64% 85% at 50% 100%,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 46%,
+    transparent 78%
+  );
+  filter: blur(28px);
+}
+
+.gf-wordmark-text {
+  position: relative;
+  z-index: 2;
+  display: block;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(6.6rem, 25.5vw, 27rem);
+  line-height: 0.72;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.48) 38%,
+    #ffffff 48%,
+    #ffffff 52%,
+    rgba(255, 255, 255, 0.44) 64%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.24));
+  animation: gfChromeSheen 4.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   5 LIVE FOOTER OPTIONS NUANCES
+   ========================================================================== */
+/* OPTION 01 — Chrome Monolith (Glass Circle Frame around Cutout Head) */
+.gf-head-widget--opt1 {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06) 0%, rgba(10, 10, 9, 0.5) 75%);
+  aspect-ratio: 1 / 1;
+}
+
+.gf-head-widget--opt1 .gf-head-caption {
+  bottom: -24px;
+}
+
+/* OPTION 02 — Orbital Halo Head + Scroll-Filling Outline GRATA */
+.gf-head-widget--opt2 {
+  aspect-ratio: 1 / 1;
+}
+
+.gf-orbital-badge {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  animation: gfOrbitSpin 22s linear infinite;
+  pointer-events: none;
+}
+
+.gf-orbital-text {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  fill: rgba(255, 255, 255, 0.68);
+}
+
+@keyframes gfOrbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gf-wordmark-outline-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.gf-wordmark-outline {
+  background: none;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.34);
+}
+
+.gf-wordmark-fill {
+  --word-fill: 100%;
+  position: absolute;
+  inset: 0;
+  background: none;
+  color: #ffffff;
+  clip-path: inset(0 var(--word-fill) 0 0);
+}
+
+/* OPTION 03 — Swiss Blueprint Matrix & Vertical Spotlight Head Pedestal */
+.gf-root--opt3 .gf-info-columns {
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gf-root--opt3 .gf-col {
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.gf-root--opt3 .gf-col:first-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gf-head-widget--opt3 {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(8, 8, 7, 0.85) 100%);
+  padding: 16px;
+}
+
+.gf-swiss-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 55% at 50% 10%, rgba(255, 255, 255, 0.18) 0%, transparent 74%);
+  pointer-events: none;
+}
+
+.gf-root--opt3 .gf-wordmark-text {
+  letter-spacing: 0.08em;
+  font-size: clamp(4.8rem, 19vw, 20rem);
+}
+
+/* OPTION 04 — Magnetic Tile Matrix + Kinetic Ribbon Marquee */
+.gf-root--opt4 .gf-social-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gf-root--opt4 .gf-social-item {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.gf-root--opt4 .gf-social-handle {
+  grid-column: 1 / -1;
+  text-align: left;
+  order: 3;
+}
+
+.gf-head-widget--opt4 .gf-head-aura {
+  background: radial-gradient(circle, rgba(212, 240, 25, 0.16) 0%, rgba(255, 255, 255, 0.06) 45%, transparent 74%);
+}
+
+.gf-marquee-band {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 0;
+}
+
+.gf-marquee-track {
+  display: flex;
+  width: max-content;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.56);
+  animation: gfMarquee 24s linear infinite;
+}
+
+@keyframes gfMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* OPTION 05 — Studio Pedestal + Embossed Stamp Pill + Pop-Up Toy Head + Chrome Sweep */
+.gf-head-widget--opt5 {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 10, 9, 0.88) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 18px;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.85);
+  overflow: visible;
+}
+
+.gf-stamp-pill {
+  position: absolute;
+  top: 14px;
+  right: -14px;
+  z-index: 6;
+  padding: 5px 10px;
+  background: var(--accent, #d4f019);
+  color: #000000;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transform: rotate(6deg);
+}
+
+.gf-root--opt5 .gf-wordmark-text {
+  background: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.45) 36%,
+    #ffffff 48%,
+    #ffffff 52%,
+    rgba(255, 255, 255, 0.44) 64%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.3));
+  animation: gfChromeSheen 4.2s ease-in-out infinite;
+}
+
+@keyframes gfChromeSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating 5-Option Switcher HUD for Footer */
+.footer-opt-switcher {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9990;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(100vw - 32px);
+  gap: 5px;
+  padding: 6px 8px;
+  background: rgba(8, 8, 7, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.footer-opt-switcher a,
+.footer-opt-switcher button {
+  padding: 6px 9px;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  border: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer-opt-switcher a.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.footer-opt-switcher button {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.footer-opt-switcher a:hover:not(.is-active),
+.footer-opt-switcher button:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 920px) {
+  .gf-mid-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .gf-right-head {
+    justify-content: flex-start;
+  }
+
+  .gf-info-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .gf-root--opt3 .gf-col:first-child {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ==========================================================================
+   Pinned Signature Bridge Stage Between #certificates & #contact Footer
+   ========================================================================== */
+.gf-signature-bridge {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(64px, 10vh, 120px) clamp(24px, 5vw, 84px);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gf-signature-halo {
+  position: absolute;
+  width: clamp(320px, 42vw, 600px);
+  height: clamp(220px, 28vw, 420px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 48%,
+    transparent 76%
+  );
+  filter: blur(26px);
+  will-change: transform, opacity;
+}
+
+.gf-signature-lockup {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 3vh, 32px);
+}
+
+.gf-signature-svg {
+  width: clamp(360px, 50vw, 760px);
+  height: auto;
+  aspect-ratio: 731 / 517;
+  display: block;
+  overflow: visible;
+  filter: contrast(1.08)
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.24))
+    drop-shadow(0 22px 46px rgba(0, 0, 0, 0.92));
+}
+
+.gf-pen-nib {
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.gf-signature-name-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(240px, 28vw, 440px);
+}
+
+.gf-signature-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 22%,
+    rgba(255, 255, 255, 0.24) 78%,
+    transparent 100%
+  );
+  transform-origin: center center;
+  margin-bottom: 16px;
+}
+
+/* Crisp non-connecting architectural typography matching Project font (Switzer) */
+.gf-signature-name {
+  margin: 0;
+  min-height: 1.9em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: clamp(0.84rem, 1.55vw, 1.38rem);
+  letter-spacing: clamp(0.14em, 0.2vw, 0.22em);
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+}
+
+.gf-typewriter-track {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gf-type-char {
+  display: inline-block;
+  will-change: transform, color;
+  transition: transform 0.12s ease-out, color 0.12s ease-out;
+}
+
+.gf-type-space {
+  width: 0.48em;
+}
+
+.gf-type-caret-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.14em;
+  will-change: opacity;
+}
+
+.gf-type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.18em;
+  border-radius: 1px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 22px rgba(255, 255, 255, 0.35);
+  animation: gf-caret-blink 0.82s steps(2, start) infinite;
+}
+
+@keyframes gf-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.18;
+  }
+}

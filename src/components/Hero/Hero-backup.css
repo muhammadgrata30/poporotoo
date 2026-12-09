@@ -1,0 +1,374 @@
+/* --- Preloader --- */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--fg);
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 60px;
+  color: var(--bg);
+}
+
+.preloader-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 100%;
+  padding-bottom: 40px;
+}
+
+.preloader-brand {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.preloader-counter {
+  font-family: var(--font-mono);
+  font-size: 8rem;
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--bg);
+}
+
+.preloader-bar-wrap {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.preloader-progress {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+
+/* --- Custom Cursor --- */
+.custom-cursor {
+  position: fixed;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cursor-text {
+  font-family: var(--font-mono);
+  font-size: 3px; /* Very small because cursor is scaled */
+  color: #FFFFFF;
+  opacity: 0;
+  transition: opacity 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.custom-cursor.image .cursor-text {
+  opacity: 1;
+}
+
+/* --- Hero V2 Container --- */
+.hero-editorial-v2 {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+}
+
+/* Background Architect Grid with Spotlight */
+.hero-bg-grid-spotlight {
+  position: absolute;
+  inset: 0;
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, var(--border-hover) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hover) 1px, transparent 1px);
+  z-index: 0;
+  opacity: 0.8;
+  /* Flashlight effect */
+  -webkit-mask-image: radial-gradient(circle 400px at var(--cursor-x) var(--cursor-y), black 0%, transparent 100%);
+  mask-image: radial-gradient(circle 400px at var(--cursor-x) var(--cursor-y), black 0%, transparent 100%);
+  transition: -webkit-mask-image 0.1s ease-out;
+}
+
+/* Noise overlay */
+.hero-noise-overlay {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  animation: grain-dance 0.5s steps(3) infinite;
+}
+
+@keyframes grain-dance {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1%, 1%); }
+  50% { transform: translate(1%, -1%); }
+}
+
+/* --- Marquee --- */
+.marquee-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%) rotate(-5deg); /* Brutalist diagonal slant */
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+}
+
+.marquee-inner {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 15vw;
+  font-weight: 700;
+  color: var(--fg);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- Header --- */
+.hero-header-v2 {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 60px;
+}
+
+.logo-box a {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  padding: 8px 16px;
+  background: var(--bg);
+  transition: color 0.3s, background 0.3s;
+}
+.logo-box a:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.nav-links-v2 {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-links-v2 a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--fg);
+  position: relative;
+  padding: 10px;
+}
+
+.nav-links-v2 a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 10px;
+  width: calc(100% - 20px);
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out);
+}
+.nav-links-v2 a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* --- Main Grid Layout --- */
+.hero-grid-v2 {
+  flex: 1;
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  padding: 0 60px 40px 60px;
+  align-items: center;
+}
+
+/* --- Typography --- */
+.hero-title-area {
+  position: relative;
+  z-index: 20; /* Keep above image */
+}
+
+.massive-title {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 11vw, 15rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  text-transform: uppercase;
+  margin: 0;
+  /* Blend mode trick: makes text invert when overlapping image */
+  mix-blend-mode: difference;
+  color: #FFFFFF; /* Requires white text for difference blending against image */
+}
+
+.word-line-mask {
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+.word-line {
+  display: block;
+}
+.word-line span {
+  display: inline-block;
+  transform-origin: left bottom;
+}
+
+.indent-1 { padding-left: 10%; }
+.indent-2 { padding-left: 20%; }
+
+.dot-accent {
+  color: var(--accent);
+}
+
+.hero-bottom-text {
+  margin-top: 60px;
+  padding-left: 10%;
+}
+
+.editorial-desc {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+  max-width: 400px;
+  margin-bottom: 30px;
+}
+
+.btn-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  color: var(--fg);
+  padding: 16px 24px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: all 0.3s var(--ease-awwwards);
+}
+.btn-explore:hover {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-explore .arrow {
+  transition: transform 0.3s var(--ease-awwwards);
+}
+.btn-explore:hover .arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+
+/* --- Image Area --- */
+.hero-image-area {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px; /* Crucial for 3D tilt */
+}
+
+.hero-image-clip {
+  position: absolute;
+  right: 0;
+  width: 45vw; /* Very large */
+  height: 75vh;
+  z-index: 5; /* Below the difference text */
+  transform-style: preserve-3d;
+}
+
+.hero-portrait-v2 {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  
+  /* Apply perfect fade cutout */
+  mix-blend-mode: multiply;
+  filter: contrast(1.15) brightness(1.05);
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, rgba(0,0,0,0) 90%);
+  mask-image: linear-gradient(to bottom, black 50%, rgba(0,0,0,0) 90%);
+}
+
+/* --- Spinning Badge --- */
+.spin-badge {
+  position: absolute;
+  bottom: 10%;
+  left: -15%;
+  width: 140px;
+  height: 140px;
+  z-index: 30;
+  transform: translateZ(50px); /* Pops out in 3D space */
+}
+
+.spin-svg {
+  width: 100%;
+  height: 100%;
+  animation: spin 10s linear infinite;
+}
+
+.spin-svg text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  fill: var(--fg);
+}
+
+.spin-center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent);
+  border-radius: 50%;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}

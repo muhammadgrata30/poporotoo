@@ -1,0 +1,913 @@
+/* =========================================================================
+   ABOUT STORY — HORIZONTAL CINEMA MONOGRAPH + 5 LEVEL-MAX UPGRADES
+   Seamless transparent backdrop · Zero top/bottom divider clutter
+   Fonts: Switzer · Satoshi · Boska · Spline Sans Mono
+   ========================================================================= */
+
+.aw2-root {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  --mono-shine: 100% 50%;
+}
+
+.aw2-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.aw2-pin-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.aw2-track {
+  display: flex;
+  flex-wrap: nowrap;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+
+.aw2-panel {
+  width: 100vw;
+  height: 100vh;
+  flex: 0 0 100vw;
+  position: relative;
+  padding: clamp(3.5rem, 6vh, 5rem) clamp(1.5rem, 4.5vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+/* Panel 1 — Bleeding Cover Spread */
+.aw2-panel--cover {
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.aw2-cover-back-type,
+.aw2-cover-front-type {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  font-family: 'Switzer', sans-serif;
+  font-size: clamp(7rem, 18.5vw, 19rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  user-select: none;
+  will-change: transform;
+}
+
+.aw2-cover-back-type {
+  top: 13vh;
+  color: rgba(255, 255, 255, 0.14);
+  z-index: 1;
+}
+
+.aw2-cover-front-type {
+  bottom: 11vh;
+  color: transparent;
+  -webkit-text-stroke: 1.6px rgba(255, 255, 255, 0.78);
+  z-index: 4;
+}
+
+.aw2-cover-frame {
+  position: relative;
+  z-index: 3;
+  height: min(78vh, 720px);
+  width: min(44vw, 560px);
+  overflow: visible;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.aw2-cover-portrait {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.14) drop-shadow(0 28px 64px rgba(0, 0, 0, 0.72));
+  mask-image: linear-gradient(to top, transparent 0%, black 14%, black 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 14%, black 100%);
+  will-change: transform;
+  transition: filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw2-cover-frame:hover .aw2-cover-portrait {
+  filter: grayscale(100%) contrast(1.22) brightness(1.04) drop-shadow(0 32px 72px rgba(0, 0, 0, 0.8));
+}
+
+/* Panel 2 — Swiss Museum Essay */
+.aw2-essay-grid {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  align-items: center;
+}
+
+.aw2-essay-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.aw2-essay-statement {
+  margin: 0;
+  font-family: 'Switzer', sans-serif;
+  font-size: clamp(2.2rem, 4.3vw, 4.3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #f6f6f2;
+}
+
+.aw2-essay-statement em {
+  font-family: 'Boska', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.aw2-essay-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.aw2-essay-p {
+  margin: 0;
+  font-family: 'Satoshi', sans-serif;
+  font-size: clamp(1.02rem, 1.25vw, 1.2rem);
+  line-height: 1.78;
+  color: rgba(244, 244, 240, 0.82);
+}
+
+.aw2-essay-p--muted {
+  color: rgba(244, 244, 240, 0.56);
+}
+
+/* Animated Chrome 4-Point Star Cluster */
+.aw2-star-strip {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.aw2-star-constellation {
+  position: relative;
+  width: 124px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.aw2-star-svg {
+  position: absolute;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 14px rgba(255, 250, 236, 0.45));
+}
+
+.aw2-star-primary {
+  width: 44px;
+  height: 44px;
+  left: 0;
+  top: 7px;
+}
+
+.aw2-star-secondary {
+  width: 22px;
+  height: 22px;
+  left: 52px;
+  top: 4px;
+}
+
+.aw2-star-micro {
+  width: 14px;
+  height: 14px;
+  left: 82px;
+  top: 30px;
+  filter: drop-shadow(0 0 10px rgba(212, 240, 25, 0.55));
+}
+
+.aw2-star-extra {
+  width: 16px;
+  height: 16px;
+  left: 104px;
+  top: 14px;
+}
+
+.aw2-star-dust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  left: 44px;
+  top: 44px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
+.aw2-star-dust--2 {
+  width: 2.5px;
+  height: 2.5px;
+  left: 102px;
+  top: 42px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.aw2-star-trail {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 60%, transparent 100%);
+  transform-origin: left center;
+  overflow: hidden;
+  animation: awStarTrailPulse 3.6s ease-in-out infinite alternate;
+}
+
+.aw2-shooting-spark {
+  position: absolute;
+  top: -1px;
+  left: -25%;
+  width: 32%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff, #d4f019);
+  animation: awShootingSpark 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.aw2-star-strip--bloom:hover .aw2-star-primary {
+  filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.9));
+  transform: scale(1.22);
+}
+
+/* Panel 3 — Magnetic Typographic Push-Index */
+.aw2-index-layout {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+}
+
+.aw2-index-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.aw2-index-word-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.48rem 0;
+  display: flex;
+  align-items: baseline;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.aw2-index-giant {
+  font-family: 'Switzer', sans-serif;
+  font-size: clamp(2.8rem, 6.2vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.36);
+  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw2-index-word-btn.is-active .aw2-index-giant {
+  color: #ffffff;
+  -webkit-text-stroke-color: #ffffff;
+  transform: translateX(18px);
+}
+
+.aw2-index-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding-left: 2.2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  animation: awRevealUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aw2-index-insight {
+  margin: 0;
+  font-family: 'Satoshi', sans-serif;
+  font-size: clamp(1.05rem, 1.35vw, 1.32rem);
+  line-height: 1.68;
+  color: rgba(245, 245, 241, 0.84);
+}
+
+.aw2-one-of-one {
+  width: clamp(130px, 14vw, 200px);
+  height: auto;
+  opacity: 0.82;
+  margin-top: 0.8rem;
+}
+
+/* =========================================================================
+   UPGRADE 01 — VELOCITY WARP & CHROME SHINE
+   ========================================================================= */
+.aw2-u1-chrome-type span {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 260% 100%;
+  background-position: var(--mono-shine);
+  background-image: linear-gradient(108deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.32) 48%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.aw2-u1-shine-quote {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 260% 100%;
+  background-position: var(--mono-shine);
+  background-image: linear-gradient(
+    108deg,
+    rgba(165, 163, 158, 0.66) 0%,
+    rgba(218, 216, 210, 0.85) 36%,
+    #ffffff 50%,
+    #fff7e8 56%,
+    rgba(182, 180, 174, 0.72) 100%
+  );
+  filter: drop-shadow(0 0 22px rgba(255, 248, 228, 0.28));
+}
+
+.aw2-u1-btn.is-receded {
+  opacity: 0.34;
+}
+
+.aw2-u1-btn.is-active .aw2-u1-giant {
+  color: transparent;
+  -webkit-text-stroke-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 240% 100%;
+  background-position: var(--mono-shine);
+  background-image: linear-gradient(108deg, #a8a6a0 0%, #ffffff 48%, #d4f019 65%, #ffffff 100%);
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.25));
+}
+
+/* =========================================================================
+   UPGRADE 02 — LIQUID MERCURY PORTRAIT & NEGATIVE INVERSION STRIPS
+   ========================================================================= */
+.aw2-u2-mercury-frame {
+  cursor: crosshair;
+}
+
+.aw2-u2-mercury-img {
+  filter: grayscale(100%) contrast(1.18) url(#aw2-mercury-filter) drop-shadow(0 28px 64px rgba(0, 0, 0, 0.72));
+}
+
+.aw2-u2-strips {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.aw2-u2-strip {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 1.05rem 1.4rem;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.aw2-u2-strip-bg {
+  position: absolute;
+  inset: 0;
+  background: #f4f4f0;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.aw2-u2-strip.is-active .aw2-u2-strip-bg {
+  transform: scaleY(1);
+}
+
+.aw2-u2-strip-word {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: 'Switzer', sans-serif;
+  font-size: clamp(2.4rem, 5.2vw, 5.2rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: rgba(244, 244, 240, 0.62);
+  transition: color 0.28s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw2-u2-strip.is-active .aw2-u2-strip-word {
+  color: #080807;
+  transform: translateX(18px);
+}
+
+/* =========================================================================
+   UPGRADE 03 — 3D HOLOGRAPHIC DIORAMA & LIQUID-FILL QUOTE
+   ========================================================================= */
+.aw2-u3-cover {
+  perspective: 1400px;
+}
+
+.aw2-u3-diorama {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.aw2-u3-back {
+  transform: translateZ(-80px);
+}
+
+.aw2-u3-mid {
+  transform: translateZ(0px);
+}
+
+.aw2-u3-front {
+  transform: translateZ(70px);
+}
+
+.aw2-u3-quote-stack {
+  position: relative;
+}
+
+.aw2-u3-quote-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.26);
+}
+
+.aw2-u3-quote-stroke em {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.32);
+}
+
+.aw2-u3-quote-fill {
+  position: absolute;
+  inset: 0;
+  color: #f6f6f2;
+  will-change: clip-path;
+}
+
+.aw2-u3-float-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 35;
+  padding: 0.65rem 1.2rem;
+  background: #f4f4f0;
+  color: #080807;
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  transition: opacity 0.22s ease, scale 0.22s ease;
+}
+
+.aw2-u3-float-pill.is-visible {
+  opacity: 1;
+  scale: 1;
+}
+
+/* =========================================================================
+   UPGRADE 04 — CINEMA SHUTTER GATE & 3D KINETIC FLIP
+   ========================================================================= */
+.aw2-u4-shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18vh;
+  background: #060605;
+  z-index: 20;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aw2-u4-shutter-top {
+  top: 0;
+  transform-origin: top center;
+}
+
+.aw2-u4-shutter-bot {
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+.aw2-u4-rim-light {
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.11) 0%, transparent 66%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.aw2-u4-essay-grid {
+  grid-template-columns: 1fr 1px 1fr;
+  gap: clamp(2rem, 4.5vw, 4.8rem);
+}
+
+.aw2-u4-divider {
+  width: 1px;
+  height: 60vh;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform-origin: top center;
+}
+
+.aw2-u4-flip-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.45rem 0;
+  text-align: left;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.aw2-u4-flip-inner {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw2-u4-flip-btn.is-active .aw2-u4-flip-inner {
+  transform: rotateX(90deg);
+}
+
+.aw2-u4-face {
+  display: block;
+  font-family: 'Switzer', sans-serif;
+  font-size: clamp(2.8rem, 6.2vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  backface-visibility: hidden;
+}
+
+.aw2-u4-face--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.38);
+  transform: translateZ(0.45em);
+}
+
+.aw2-u4-face--solid {
+  position: absolute;
+  inset: 0;
+  color: #ffffff;
+  transform: rotateX(-90deg) translateZ(0.45em);
+}
+
+/* =========================================================================
+   UPGRADE 05 — CHROME SPOTLIGHT AURA & ELASTIC TRACKING
+   ========================================================================= */
+.aw2-u5-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(255, 255, 255, 0.14),
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.aw2-u5-quote {
+  text-shadow: 0 0 28px rgba(255, 255, 255, 0.14);
+}
+
+.aw2-u5-elastic-btn {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.65rem 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.aw2-u5-elastic-word {
+  font-family: 'Switzer', sans-serif;
+  font-size: clamp(2.7rem, 5.8vw, 6rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.38);
+  transition: letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s ease,
+    -webkit-text-stroke-color 0.35s ease;
+}
+
+.aw2-u5-elastic-btn.is-active .aw2-u5-elastic-word {
+  color: #ffffff;
+  -webkit-text-stroke-color: #ffffff;
+  letter-spacing: 0.045em;
+}
+
+.aw2-u5-elastic-beam {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #d4f019 0%, #ffffff 45%, transparent 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw2-u5-elastic-btn.is-active .aw2-u5-elastic-beam {
+  transform: scaleX(1);
+}
+
+/* =========================================================================
+   FLOATING OPTION SWITCHER HUDS (STORY + GLOBAL BG)
+   ========================================================================= */
+.story-opt-switcher,
+.bg-opt-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 1.35rem;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.55rem;
+  background: rgba(11, 11, 10, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+}
+
+.bg-opt-switcher.is-stacked {
+  bottom: 4.5rem;
+}
+
+.story-opt-switcher a,
+.story-opt-switcher button,
+.bg-opt-switcher a,
+.bg-opt-switcher .bg-opt-label {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(244, 244, 241, 0.78);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.46rem 0.7rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.bg-opt-switcher .bg-opt-label {
+  border-color: rgba(212, 240, 25, 0.45);
+  color: #d4f019;
+  cursor: default;
+}
+
+.story-opt-switcher a:hover,
+.story-opt-switcher button:hover,
+.bg-opt-switcher a:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.story-opt-switcher a.is-active,
+.bg-opt-switcher a.is-active {
+  background: #f4f4f1;
+  border-color: #f4f4f1;
+  color: #070706;
+  font-weight: 600;
+}
+
+.story-opt-switcher button.is-jump {
+  border-color: rgba(212, 240, 25, 0.55);
+  color: #d4f019;
+}
+
+/* 15-Option Live Gradient Swatch Switcher HUD */
+.grad-opt-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: 98;
+  width: min(94vw, 980px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  background: rgba(6, 8, 16, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+
+.grad-opt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.grad-opt-title {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4f8fc;
+}
+
+.grad-opt-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.grad-opt-actions button,
+.grad-opt-actions a {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(244, 248, 252, 0.85);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.34rem 0.65rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+}
+
+.grad-opt-actions button.is-jump {
+  border-color: rgba(130, 232, 255, 0.55);
+  color: #8ce8ff;
+}
+
+.grad-opt-actions button:hover,
+.grad-opt-actions a:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.grad-opt-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.grad-opt-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.34rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 248, 252, 0.8);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.grad-opt-row a:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.grad-opt-row a.is-active {
+  background: #f4f8fc;
+  border-color: #f4f8fc;
+  color: #05070e;
+  font-weight: 700;
+}
+
+.grad-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+@keyframes awRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes awStarTrailPulse {
+  0% {
+    opacity: 0.45;
+    transform: scaleX(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes awShootingSpark {
+  0% {
+    left: -30%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .aw2-essay-grid,
+  .aw2-index-layout,
+  .aw2-u4-essay-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw2-u4-divider {
+    display: none;
+  }
+
+  .aw2-index-detail {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+
+  .aw2-u3-float-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .story-opt-switcher,
+  .bg-opt-switcher {
+    max-width: 94vw;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,143 @@
+﻿.atelier-footer-wrap {
+  background: var(--surface);
+}
+
+.atelier-footer-card {
+  background: #070706;
+  color: var(--fg);
+  padding: 96px clamp(20px, 4vw, 52px) 48px;
+  border-top: 1px solid var(--border);
+  will-change: transform, border-radius;
+}
+
+.footer-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.footer-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.footer-headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 6.8vw, 6.4rem);
+  line-height: 0.94;
+  margin-bottom: 18px;
+}
+
+.footer-headline em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-warm);
+}
+
+.footer-note {
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  margin-bottom: 44px;
+}
+
+.footer-email-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 44px;
+}
+
+.footer-mailto {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+  color: var(--fg);
+  transition: color 0.25s ease;
+}
+
+.footer-mailto:hover {
+  color: var(--accent);
+}
+
+.footer-copy-btn {
+  padding: 11px 18px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.footer-copy-btn:hover {
+  background: var(--accent-warm);
+  color: var(--bg);
+}
+
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 56px;
+}
+
+.footer-social-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 40px;
+  align-items: center;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left 0.25s var(--ease-expo), color 0.25s ease;
+}
+
+.footer-social-row:hover {
+  padding-left: 18px;
+  color: var(--accent);
+}
+
+.social-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.social-handle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.68;
+}
+
+.social-arrow {
+  text-align: right;
+  font-size: 18px;
+}
+
+.footer-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: rgba(235, 231, 223, 0.52);
+}
+
+@media (max-width: 720px) {
+  .footer-social-row {
+    grid-template-columns: 1fr 30px;
+  }
+  .social-handle {
+    display: none;
+  }
+}

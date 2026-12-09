@@ -1,0 +1,48 @@
+/* ── CSS Fallback background (when WebGL unavailable) ─────────── */
+.hero-canvas-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Animated rings via CSS */
+.fallback-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid;
+  transform: translate(-50%, -50%);
+  animation: ring-spin linear infinite;
+}
+
+.ring-1 {
+  width: 520px;
+  height: 520px;
+  border-color: rgba(0, 0, 0, 0.05);
+  animation-duration: 28s;
+  animation-direction: normal;
+}
+
+.ring-2 {
+  width: 760px;
+  height: 760px;
+  border-color: rgba(0, 0, 0, 0.03);
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+
+.ring-3 {
+  width: 980px;
+  height: 980px;
+  border-color: rgba(0, 0, 0, 0.02);
+  animation-duration: 55s;
+  animation-direction: normal;
+}
+
+@keyframes ring-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}

@@ -1,0 +1,419 @@
+.projects-portal-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100svh;
+  background: transparent;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 3vh, 34px) clamp(20px, 3vw, 44px);
+}
+
+/* Top 3-column micro editorial header */
+.portal-topbar {
+  position: relative;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 16px;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  will-change: transform, opacity;
+}
+
+.portal-mono-id {
+  color: rgba(255, 255, 255, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-topbar-note {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.portal-topbar-right {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(14px, 2vw, 28px);
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monumental Two-Line Staggered Display Typography (Always behind opening frame z-index: 3) */
+.portal-typography-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 clamp(16px, 3vw, 48px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.portal-display-word {
+  display: block;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.9rem, 13.6vw, 13.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.portal-word-top {
+  position: relative;
+  align-self: flex-start;
+  margin-left: clamp(0vw, 4.5vw, 6vw);
+  margin-bottom: -0.04em;
+}
+
+.portal-word-bottom {
+  position: relative;
+  align-self: flex-end;
+  margin-right: clamp(0vw, 4.5vw, 6vw);
+  margin-top: -0.04em;
+}
+
+/* Hairline Outline around initial 28% x 30% Centered Art Aperture */
+.portal-frame-outline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28%;
+  height: 30%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 4px;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Scroll-Expanding Fullscreen Media Portal (Strictly above text z-index: 6) */
+.portal-media-stage {
+  --inset-v: 35%;
+  --inset-h: 36%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  background: #000000;
+  clip-path: inset(var(--inset-v) var(--inset-h) var(--inset-v) var(--inset-h));
+  overflow: hidden;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.portal-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: contrast(1.06) brightness(1.04);
+  will-change: transform;
+}
+
+.portal-media-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0%, transparent 25%, transparent 62%, rgba(4, 4, 4, 0.96) 100%);
+  pointer-events: none;
+}
+
+/* Handoff Variant 01 — Radial Obsidian Depth Dissolve + Luminous Center Iris Halo */
+.portal-depth-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(4, 4, 4, 0.72) 0%,
+    rgba(4, 4, 4, 0.95) 54%,
+    #040404 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.portal-iris-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: min(68vmin, 620px);
+  height: min(68vmin, 620px);
+  margin-left: calc(min(68vmin, 620px) / -2);
+  margin-top: calc(min(68vmin, 620px) / -2);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 36px rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Handoff Variant 02 — Twin Monolith Obsidian Blades + Vertical Light Spine */
+.portal-blade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  height: 50.5%;
+  background: #040404;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.portal-blade--top {
+  top: 0;
+  transform: translateY(-100%);
+}
+
+.portal-blade--bottom {
+  bottom: 0;
+  transform: translateY(100%);
+}
+
+.portal-vertical-spine {
+  position: absolute;
+  top: 12%;
+  bottom: 0;
+  left: 50%;
+  z-index: 5;
+  width: 1px;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: center top;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 45%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Handoff Variant 03 — Silk Velvet Mist + Sweeping Silver Horizon */
+.portal-silk-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 4, 4, 0.88) 0%,
+    rgba(4, 4, 4, 0.96) 52%,
+    #040404 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.portal-horizon-flare {
+  position: absolute;
+  left: clamp(20px, 3vw, 48px);
+  right: clamp(20px, 3vw, 48px);
+  top: 50%;
+  z-index: 5;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Floating Switcher HUD for 3 Transition Options */
+.portal-opt-switcher {
+  position: fixed;
+  right: 20px;
+  bottom: 82px;
+  z-index: 9990;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(8, 8, 7, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.portal-opt-switcher a,
+.portal-opt-switcher button {
+  padding: 6px 10px;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  border: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.portal-opt-switcher a.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.portal-opt-switcher button {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.portal-opt-switcher a:hover:not(.is-active),
+.portal-opt-switcher button:hover {
+  color: #ffffff;
+}
+
+/* Fullscreen Dwell Transition Bridge Caption */
+.portal-exit-overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(32px, 5.5vh, 56px);
+  z-index: 11;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.portal-exit-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.portal-exit-kicker {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.portal-exit-sub {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Bottom micro telemetry bar */
+.portal-bottombar {
+  position: relative;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.64);
+  will-change: transform, opacity;
+}
+
+.portal-bottom-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.portal-bottom-line {
+  width: 44px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.portal-scroll-cue {
+  justify-self: end;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 768px) {
+  .portal-topbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .portal-topbar-note {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .portal-display-word {
+    font-size: clamp(3.1rem, 15vw, 5.2rem);
+  }
+
+  .portal-word-top {
+    margin-left: 0;
+  }
+
+  .portal-word-bottom {
+    margin-right: 0;
+  }
+
+  .portal-scroll-cue {
+    display: none;
+  }
+
+  .portal-bottombar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .portal-bottom-center {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-media-stage {
+    clip-path: inset(0% 0% 0% 0%) !important;
+  }
+
+  .portal-hero-img {
+    transform: none !important;
+  }
+
+  .portal-frame-outline {
+    display: none;
+  }
+
+  .portal-exit-overlay {
+    opacity: 1 !important;
+  }
+}

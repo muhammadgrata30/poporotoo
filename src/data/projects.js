@@ -1,0 +1,203 @@
+export const projects = [
+  {
+    id: 1,
+    slug: 'sora-contemporary-gallery',
+    name: 'Sora Contemporary Gallery',
+    titleTop: 'SORA',
+    titleBottom: 'GALLERY',
+    subtitle: 'Interactive Exhibition & Curatorial Archive Website',
+    location: 'JAKARTA · KYOTO',
+    domainLabel: 'sora-gallery.mgh.studio',
+    liveUrl: '/?mockup=1',
+    previewUrl: '/?mockup=1&embed=1',
+    category: 'ART & EXHIBITION WEB',
+    role: 'Lead UI/UX & Motion Developer',
+    year: '2026',
+    status: 'LIVE PREVIEW',
+    architecture: 'Editorial Grid · Curtain Reveals & Scroll Pacing',
+    deliverables: ['Exhibition Archive', 'Curatorial Dossier', 'Responsive Web App'],
+    stack: ['React', 'GSAP', 'Lenis', 'CSS Grid'],
+    swatches: [
+      { label: 'Sumi Obsidian', hex: '#0C0C0C' },
+      { label: 'Washi Stone', hex: '#DCDAD3' },
+      { label: 'Vermilion Stamp', hex: '#C92A1D' },
+    ],
+    description:
+      'A gallery-inspired website crafted for contemporary exhibitions and sculptural monographs. Combines asymmetric editorial typography with calm scroll choreography so visitors inspect artwork plates without visual clutter.',
+    challenge:
+      'Preserving large exhibition photography and tactile exhibition notes inside an effortless, museum-quiet browser rhythm.',
+    github: 'https://github.com/muhammadgrata30',
+    image: '/projects/web-gallery.jpg',
+  },
+  {
+    id: 2,
+    slug: 'veloce-torino-showroom',
+    name: 'Veloce Torino Atelier',
+    titleTop: 'VELOCE',
+    titleBottom: 'TORINO',
+    subtitle: 'Interactive Automotive Showroom & Spec Flagship Website',
+    location: 'TORINO · JAKARTA',
+    domainLabel: 'veloce-atelier.mgh.studio',
+    liveUrl: '/?mockup=9',
+    previewUrl: '/?mockup=9&embed=1',
+    category: 'AUTOMOTIVE WEB',
+    role: 'UI/UX & Frontend Architect',
+    year: '2026',
+    status: 'LIVE PREVIEW',
+    architecture: 'Canvas Telemetry · Bespoke Showroom Showcase',
+    deliverables: ['Showroom Web UI', 'Interactive Spec Sheets', 'Motion Direction'],
+    stack: ['React', 'HTML5 Canvas', 'GSAP', 'Lenis'],
+    swatches: [
+      { label: 'Rosso Scuderia', hex: '#A91D1A' },
+      { label: 'Grigio Titanio', hex: '#8A8D91' },
+      { label: 'Nero Opaco', hex: '#141413' },
+    ],
+    description:
+      'Editorial car showroom website built for bespoke grand tourer commissions, featuring wind-tunnel particle canvas kinematics, chassis specification dossiers, and smooth real-time browsing.',
+    challenge:
+      'Replacing heavy carousel dealer templates with a fast, tactile flagship site that keeps focus squarely on automotive craftsmanship.',
+    github: 'https://github.com/muhammadgrata30',
+    image: '/projects/veloce-torino.jpg',
+  },
+  {
+    id: 3,
+    slug: 'nusa-spatial-architects',
+    name: 'Nusa Spatial Architects',
+    titleTop: 'NUSA',
+    titleBottom: 'SPATIAL',
+    subtitle: 'Architectural Practice Monograph & Project Directory Website',
+    location: 'SOUTH JAKARTA · ID',
+    domainLabel: 'nusa-spatial.mgh.studio',
+    liveUrl: '/?ceo=5',
+    previewUrl: '/?ceo=5&embed=1',
+    category: 'ARCHITECTURE WEB',
+    role: 'Fullstack & Experience Designer',
+    year: '2025',
+    status: 'LIVE PREVIEW',
+    architecture: 'Next-Gen Portfolio · Structured Project Case Index',
+    deliverables: ['Monograph Website', 'Studio Index CMS', 'Typography System'],
+    stack: ['Next.js', 'GSAP ScrollTrigger', 'Laravel API', 'MySQL'],
+    swatches: [
+      { label: 'Alabaster Lime', hex: '#E8E5DD' },
+      { label: 'Charred Timber', hex: '#2B241E' },
+      { label: 'Cast Concrete', hex: '#6F6D68' },
+    ],
+    description:
+      'Digital monograph website for an architectural studio in South Jakarta. Translates spatial proportion, timber warmth, and concrete geometry into a calm multi-section web showcase with direct consultation booking.',
+    challenge:
+      'Balancing spacious editorial proportions with instant filtering across residential, pavilion, and cultural commissions.',
+    github: 'https://github.com/muhammadgrata30',
+    image: '/projects/web-arch.jpg',
+  },
+  {
+    id: 4,
+    slug: 'kuro-stoneware-objects',
+    name: 'Kuro Stoneware & Objects',
+    titleTop: 'KURO',
+    titleBottom: 'OBJECTS',
+    subtitle: 'Headless Editorial Storefront & Studio Archive Website',
+    location: 'SINGAPORE · SG',
+    domainLabel: 'kuro-objects.mgh.studio',
+    liveUrl: '/?mockup=10',
+    previewUrl: '/?mockup=10&embed=1',
+    category: 'COMMERCE WEB',
+    role: 'Lead Frontend & UI Developer',
+    year: '2025',
+    status: 'LIVE PREVIEW',
+    architecture: 'Anti-Grid Storefront · Interactive Product Inspection',
+    deliverables: ['Headless Storefront', 'Slide-Over Cart Motion', 'REST API Integration'],
+    stack: ['Vue.js', 'Express.js', 'Tailwind CSS', 'MySQL'],
+    swatches: [
+      { label: 'Raw Ash Clay', hex: '#D6D2C9' },
+      { label: 'Kiln Glaze', hex: '#4B4A46' },
+      { label: 'Studio Slate', hex: '#181817' },
+    ],
+    description:
+      'An unhurried e-commerce website for small-batch ceramicists and tactile home objects, pairing experimental Swiss layout energy with reliable inventory lookup and instant page transitions.',
+    challenge:
+      'Avoiding generic e-commerce template grids while preserving intuitive collection browsing and clear product pricing.',
+    github: 'https://github.com/muhammadgrata30',
+    image: '/projects/web-ceramic.jpg',
+  },
+];
+
+export const founderProfile = {
+  name: 'Muhammad Grata Herli',
+  initials: 'MGH',
+  role: 'Creative Technologist, UI/UX Designer & Frontend Engineer',
+  location: 'Jakarta, Indonesia',
+  coords: '06.20° S · 106.84° E',
+  timezone: 'WIB (GMT+7)',
+  email: 'Muhammadgrata30@gmail.com',
+  availability: 'OPEN FOR SELECT COMMISSIONS · 2026',
+  heroManifesto:
+    'I bridge structural design clarity with fluid frontend engineering — crafting digital products, interactive brand flagships, and motion systems that feel calm, deliberate, and unmistakably human.',
+  metrics: [
+    { value: '04+', label: 'YEARS IN DESIGN & CODE' },
+    { value: '18+', label: 'DIGITAL SYSTEMS SHIPPED' },
+    { value: '60FPS', label: 'MOTION-FIRST ENGINEERING' },
+  ],
+  chapters: [
+    {
+      id: '01',
+      label: 'ORIGIN',
+      heading: 'A foundation built at the intersection of visual craft and systems engineering.',
+      body: 'Starting from UI/UX architecture and evolving into fullstack frontend development, I approach every interface as both an editorial artifact and a resilient piece of software. Good design should never fight the browser; it should feel natural at 60 frames per second.',
+    },
+    {
+      id: '02',
+      label: 'CRAFT',
+      heading: 'Obsessing over typography, pacing, and tactile micro-interactions.',
+      body: 'Instead of decorating screens with generic templates, I use Lenis smooth scroll, GSAP ScrollTrigger timelines, and clean component architecture so every transition earns its place and guides attention effortlessly.',
+    },
+    {
+      id: '03',
+      label: 'PARTNERSHIP',
+      heading: 'Treating every product launch with clarity, speed, and ownership.',
+      body: 'Whether collaborating with founders, creative directors, or engineering teams, I deliver end-to-end from Figma systems to production React, Next.js, Vue, and Laravel codebases.',
+    },
+  ],
+  pillars: [
+    {
+      code: '01',
+      title: 'UI/UX & Product Systems',
+      desc: 'Editorial layout direction, multi-brand design tokens, interactive prototypes, and accessible component libraries.',
+      tools: ['Figma Systems', 'Typographic Grids', 'Design Tokens'],
+    },
+    {
+      code: '02',
+      title: 'Frontend & Motion Choreography',
+      desc: 'Fluid scroll narratives, pinned timelines, WebGL accents, and hardware-accelerated micro-interactions.',
+      tools: ['React / Next.js', 'GSAP + ScrollTrigger', 'Lenis / Three.js'],
+    },
+    {
+      code: '03',
+      title: 'Fullstack & Production Architecture',
+      desc: 'Clean RESTful backends, relational data modeling, and performance-tuned web applications ready to scale.',
+      tools: ['Vue.js', 'Express.js / Laravel', 'MySQL'],
+    },
+  ],
+};
+
+export const techStackGroups = {
+  primary: [
+    { name: 'REACT', slug: 'react', role: 'UI Architecture' },
+    { name: 'NEXT.JS', slug: 'nextdotjs', role: 'SSR & Routing' },
+    { name: 'JAVASCRIPT', slug: 'javascript', role: 'Core Language' },
+    { name: 'GSAP', slug: 'greensock', role: 'Motion Engine' },
+    { name: 'THREE.JS', slug: 'threedotjs', role: '3D & Shaders' },
+  ],
+  secondary: [
+    { name: 'VUE.JS', slug: 'vuedotjs', role: 'Reactive UI' },
+    { name: 'TAILWIND', slug: 'tailwindcss', role: 'Utility Tokens' },
+    { name: 'EXPRESS.JS', slug: 'express', role: 'API Runtime' },
+    { name: 'LARAVEL', slug: 'laravel', role: 'Backend MVC' },
+    { name: 'MYSQL', slug: 'mysql', role: 'Relational DB' },
+  ],
+};
+
+export const socialLinks = [
+  { label: 'GITHUB', handle: '@muhammadgrata30', href: 'https://github.com/muhammadgrata30' },
+  { label: 'INSTAGRAM', handle: '@muhammadgrataa', href: 'https://instagram.com/muhammadgrataa' },
+  { label: 'TIKTOK', handle: '@gratasiiee', href: 'https://tiktok.com/@gratasiiee' },
+];

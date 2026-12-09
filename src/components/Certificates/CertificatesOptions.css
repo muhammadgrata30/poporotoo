@@ -1,0 +1,580 @@
+/* ==========================================================================
+   Certificates Main Stage Options 02 – 05 Shared & Variant Styles
+   ========================================================================== */
+.cert-opt-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100svh;
+  background: transparent;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(34px, 5vh, 56px) clamp(28px, 5vw, 84px);
+}
+
+/* OPTION 02 — CYBERNETIC CAROUSEL ARC */
+.cert2-dial-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cert2-dial-orb {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.cert2-dial-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.36);
+  border-top-color: var(--accent, #d4f019);
+  will-change: transform;
+}
+
+.cert2-dial-meta {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.cert2-arc-viewport {
+  position: relative;
+  height: min(68vh, 580px);
+  display: grid;
+  place-items: center;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 12%, #000000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 12%, #000000 94%, transparent 100%);
+}
+
+.cert2-spotlight-floor {
+  position: absolute;
+  bottom: 4%;
+  width: 78%;
+  height: 28%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2) 0%, transparent 72%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.cert2-arc-perspective {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1400px;
+  display: grid;
+  place-items: center;
+}
+
+.cert2-arc-slot {
+  position: absolute;
+  width: clamp(320px, 35vw, 520px);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+/* OPTION 03 — OPTICAL LOUPE FILMSTRIP */
+.cert3-ghost-bg {
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  transform: translateY(-50%);
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.cert3-center-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
+}
+
+.cert3-loupe-reticle {
+  position: absolute;
+  width: clamp(360px, 42vw, 600px);
+  height: clamp(270px, 31vw, 440px);
+  border: 1px solid rgba(212, 240, 25, 0.25);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cert3-reticle-tag {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent, #d4f019);
+}
+
+.cert3-film-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1400px;
+  display: grid;
+  place-items: center;
+}
+
+.cert3-film-card {
+  position: absolute;
+  width: clamp(320px, 36vw, 520px);
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.cert3-bottombar {
+  position: relative;
+  z-index: 20;
+  max-width: 1560px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.cert3-bottom-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cert3-meta-title {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.cert3-meta-sub {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.cert3-bottombar .cert-scroll-hint {
+  justify-self: end;
+}
+
+/* OPTION 04 — ELEVATED VAULT STACK (Enlarged Showcase + Surrounding Animations) */
+.cert4-grid {
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.cert4-left-col {
+  gap: clamp(20px, 3vh, 32px);
+}
+
+.cert4-odometer-row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.4vw, 22px);
+}
+
+.cert4-odometer-window {
+  height: clamp(68px, 7.6vw, 108px);
+  overflow: hidden;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(3.6rem, 6.4vw, 6.2rem);
+  font-weight: 500;
+  line-height: clamp(68px, 7.6vw, 108px);
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.cert4-odometer-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.cert4-odometer-strip span {
+  height: clamp(68px, 7.6vw, 108px);
+}
+
+.cert4-odometer-total {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(2.4rem, 4.4vw, 4.3rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.34);
+  line-height: 1;
+}
+
+.cert4-display-title {
+  font-size: clamp(3.8rem, 6.6vw, 6.4rem);
+  line-height: 0.91;
+  letter-spacing: -0.045em;
+}
+
+.cert4-active-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 16px;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.28);
+  animation: cert4DetailIn 0.38s var(--ease-expo) both;
+}
+
+@keyframes cert4DetailIn {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cert4-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.cert4-detail-cat {
+  color: var(--accent, #d4f019);
+}
+
+.cert4-detail-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.cert4-detail-id {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.cert4-detail-title {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(1.18rem, 1.55vw, 1.48rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cert4-detail-issuer {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.cert4-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 320px;
+}
+
+.cert4-progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.cert4-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.65), var(--accent, #d4f019));
+  will-change: transform;
+}
+
+.cert4-scroll-caption {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.44);
+}
+
+/* Precision perimeter crosshairs around Option 04 stage */
+.cert4-crosshair {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cert4-crosshair::before,
+.cert4-crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.cert4-crosshair::before {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.cert4-crosshair::after {
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+.cert4-crosshair--tl {
+  top: clamp(78px, 10vh, 110px);
+  left: clamp(22px, 3vw, 44px);
+}
+
+.cert4-crosshair--br {
+  bottom: clamp(28px, 4.5vh, 48px);
+  right: clamp(22px, 3vw, 44px);
+}
+
+.cert4-vault-stage {
+  position: relative;
+  height: min(74vh, 660px);
+  display: grid;
+  place-items: center;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 100%);
+}
+
+.cert4-surround-rings {
+  position: absolute;
+  inset: -6%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cert4-halo-svg {
+  position: absolute;
+  width: min(76vmin, 720px);
+  height: min(76vmin, 720px);
+  will-change: transform;
+}
+
+.cert4-halo-inner {
+  width: min(56vmin, 540px);
+  height: min(56vmin, 540px);
+}
+
+.cert4-spotlight-floor {
+  position: absolute;
+  bottom: 4%;
+  width: 82%;
+  height: 28%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  will-change: transform, opacity;
+}
+
+.cert4-deck-perspective {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  perspective: 1450px;
+  display: grid;
+  place-items: center;
+}
+
+.cert4-vault-slot {
+  position: absolute;
+  width: clamp(360px, 46vw, 680px);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+/* OPTION 05 — PRISM VITRINE */
+.cert5-progress-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 30;
+}
+
+.cert5-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.6), var(--accent, #d4f019));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.cert5-seal-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cert5-seal-svg {
+  width: 44px;
+  height: 44px;
+  will-change: transform;
+}
+
+.cert5-vitrine-stage {
+  position: relative;
+  height: min(68vh, 580px);
+  display: flex;
+  align-items: center;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 12%, #000000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 12%, #000000 100%);
+}
+
+.cert5-volumetric-cone {
+  position: absolute;
+  top: 0;
+  left: 6%;
+  width: 62%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse 48% 44% at 50% 46%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 48%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.cert5-vitrine-perspective {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1450px;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(20px, 4vw, 56px);
+}
+
+.cert5-vitrine-slot {
+  position: absolute;
+  width: clamp(320px, 35vw, 520px);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+/* Floating 5-Option Switcher HUD for Certificates (Main + View All) */
+.cert-opt-switcher {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9990;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(100vw - 32px);
+  gap: 5px;
+  padding: 6px 8px;
+  background: rgba(8, 8, 7, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.cert-opt-switcher a,
+.cert-opt-switcher button {
+  padding: 6px 9px;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  border: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cert-opt-switcher a.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.cert-opt-switcher button {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cert-opt-switcher a:hover:not(.is-active),
+.cert-opt-switcher button:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 920px) {
+  .cert4-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert2-arc-viewport,
+  .cert4-vault-stage,
+  .cert5-vitrine-stage {
+    height: min(44vh, 360px);
+  }
+
+  .cert2-arc-slot,
+  .cert3-film-card,
+  .cert4-vault-slot,
+  .cert5-vitrine-slot {
+    width: min(82vw, 390px);
+  }
+
+  .cert3-bottombar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cert3-bottombar .cert-scroll-hint {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,97 @@
+﻿.atelier-stack {
+  background: var(--surface);
+  color: var(--fg);
+  padding: 96px 0;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.stack-header {
+  max-width: 1380px;
+  margin: 0 auto 56px;
+  padding: 0 clamp(20px, 4vw, 52px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.stack-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.stack-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+  line-height: 0.96;
+}
+
+.stack-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.stack-desc {
+  max-width: 390px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+.stack-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stack-track-row {
+  overflow: hidden;
+  padding: 6px 0;
+}
+
+.stack-track-inner {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+}
+
+.atelier-stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 26px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.atelier-stack-chip img {
+  width: 22px;
+  height: 22px;
+}
+
+.chip-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+
+.chip-role {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent);
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}

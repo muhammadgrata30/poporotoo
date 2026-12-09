@@ -1,0 +1,573 @@
+/* =========================================================================
+   TECH STACK — 5 FULL-SCREEN 3D VERTICAL CYLINDER UPGRADES (20 SKILLS)
+   Seamless transparent backdrop · Headline at Top · Full-width 100vw 3D Drum
+   Fonts: Switzer · Satoshi · Boska · Spline Sans Mono
+   ========================================================================= */
+
+.cyl-root {
+  position: relative;
+  width: 100%;
+  background: transparent;
+}
+
+.cyl-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.cyl-top-header {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  padding: clamp(2.2rem, 4.8vh, 3.8rem) clamp(1.5rem, 4.5vw, 4.5rem) 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cyl-top-header--left {
+  text-align: left;
+  max-width: 1620px;
+  margin: 0 auto;
+}
+
+.cyl-headline {
+  margin: 0;
+  font-family: 'Switzer', 'Satoshi', sans-serif;
+  font-size: clamp(2.2rem, 4.4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: #f6f6f2;
+}
+
+.cyl-headline em {
+  font-family: 'Boska', serif;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Full-screen 3D Cylinder Viewport */
+.cyl-viewport {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  width: 100%;
+  perspective: 1700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+.cyl-tilt,
+.cyl-drum {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  transform-style: preserve-3d;
+}
+
+.cyl-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 112px;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 clamp(1.5rem, 5vw, 5.5rem);
+  text-align: left;
+  color: #f6f6f2;
+  cursor: pointer;
+  backface-visibility: hidden;
+  transition: opacity 0.32s ease, border-color 0.32s ease, background 0.32s ease, color 0.32s ease;
+}
+
+.cyl-face-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1620px;
+  height: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 3rem);
+}
+
+.cyl-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyl-face.is-front .cyl-logo-wrap {
+  transform: scale(1.08);
+}
+
+.cyl-name {
+  font-family: 'Switzer', sans-serif;
+  font-size: clamp(2.4rem, 5.4vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.cyl-cat {
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.54);
+  transition: color 0.3s ease;
+}
+
+/* -------------------------------------------------------------------------
+   UPGRADE 01 — MONOLITH FULL-BLEED 3D CYLINDER
+   ------------------------------------------------------------------------- */
+.cyl-v1-spot {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(82vw, 960px);
+  height: 440px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--skill-accent, #ffffff) 16%, transparent) 0%,
+    transparent 68%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.55s ease;
+}
+
+.cyl-v1-face.is-front {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: color-mix(in srgb, var(--node-accent, #ffffff) 58%, rgba(255, 255, 255, 0.35));
+}
+
+.cyl-v1-face:hover .cyl-name {
+  transform: translateX(14px);
+}
+
+/* -------------------------------------------------------------------------
+   UPGRADE 02 — STARK NEGATIVE-INVERSION LEICA VIEWFINDER DRUM
+   ------------------------------------------------------------------------- */
+.cyl-v2-face {
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.cyl-v2-bg {
+  position: absolute;
+  inset: 0;
+  background: #f4f4f0;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.cyl-v2-face.is-front .cyl-v2-bg {
+  transform: scaleY(1);
+}
+
+.cyl-v2-name {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.44);
+}
+
+.cyl-v2-face.is-front {
+  border-color: #f4f4f0;
+}
+
+.cyl-v2-face.is-front .cyl-v2-name {
+  color: #080807;
+  -webkit-text-stroke-color: transparent;
+  transform: translateX(12px);
+}
+
+.cyl-v2-face.is-front .cyl-v2-cat {
+  color: rgba(8, 8, 7, 0.72);
+}
+
+/* -------------------------------------------------------------------------
+   UPGRADE 03 — DUAL-DEPTH WATERMARK & 3D Z-POP CYLINDER (ACTIVE MAIN)
+   Unified Switzer Bold (matching #about) · Scroll-shining chrome sweep
+   100% viewport-fitted · Dedicated crisp logo badge per language
+   ------------------------------------------------------------------------- */
+.cyl-v3 {
+  --lang-shine-pos: 100% 50%;
+  --head-shine-pos: 100% 50%;
+}
+
+.cyl-v3-header {
+  padding: clamp(1.8rem, 4.2vh, 3.2rem) clamp(1.25rem, 4vw, 4rem) clamp(0.4rem, 1vh, 1rem);
+}
+
+.cyl-v3-headline {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 4.1rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 260% 100%;
+  background-position: var(--head-shine-pos);
+  background-image: linear-gradient(
+    108deg,
+    rgba(176, 174, 168, 0.7) 0%,
+    rgba(216, 214, 208, 0.84) 34%,
+    #ffffff 48%,
+    #fff7e8 55%,
+    rgba(210, 208, 202, 0.82) 70%,
+    rgba(170, 168, 162, 0.7) 100%
+  );
+  will-change: background-position, filter;
+}
+
+.cyl-v3-viewport {
+  padding-bottom: clamp(1.5rem, 3.5vh, 2.8rem);
+}
+
+.cyl-v3-tilt,
+.cyl-v3-drum {
+  height: clamp(78px, 10.6vh, 104px);
+}
+
+.cyl-v3-watermark {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: clamp(5.5rem, 16vw, 17rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--skill-accent, #ffffff) 20%, rgba(255, 255, 255, 0.08));
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  animation: cylWatermarkFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cyl-v3-face {
+  width: min(92vw, 1380px);
+  height: clamp(78px, 10.6vh, 104px);
+  left: 50%;
+  margin-left: calc(min(92vw, 1380px) / -2);
+  padding: 0 clamp(1.1rem, 3.2vw, 3.2rem);
+  border-color: rgba(255, 255, 255, 0.07);
+  transition: opacity 0.32s ease, transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease;
+}
+
+.cyl-v3-face.is-front {
+  background: rgba(14, 14, 13, 0.72);
+  backdrop-filter: blur(12px);
+  border-color: transparent;
+}
+
+.cyl-v3-face-inner {
+  grid-template-columns: clamp(54px, 6.2vh, 72px) 1fr auto;
+  gap: clamp(1rem, 2.5vw, 2.4rem);
+}
+
+.cyl-v3-logo-badge {
+  width: clamp(50px, 6.2vh, 68px);
+  height: clamp(50px, 6.2vh, 68px);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cyl-v3-face.is-front .cyl-v3-logo-badge {
+  border-color: color-mix(in srgb, var(--node-accent, #ffffff) 62%, rgba(255, 255, 255, 0.25));
+  background: color-mix(in srgb, var(--node-accent, #ffffff) 10%, rgba(16, 16, 15, 0.85));
+  box-shadow: 0 0 26px color-mix(in srgb, var(--node-accent, #ffffff) 28%, transparent);
+  transform: scale(1.06);
+}
+
+.cyl-v3-name {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4.1vw, 4.35rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 260% 100%;
+  background-position: var(--lang-shine-pos);
+  background-image: linear-gradient(
+    108deg,
+    rgba(165, 163, 156, 0.68) 0%,
+    rgba(210, 208, 202, 0.84) 35%,
+    #ffffff 48%,
+    #fff7e8 55%,
+    rgba(205, 203, 197, 0.82) 70%,
+    rgba(162, 160, 154, 0.68) 100%
+  );
+  transition: filter 0.32s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyl-v3-face.is-front .cyl-v3-name {
+  filter: brightness(1.32) drop-shadow(0 0 22px rgba(255, 248, 228, 0.42));
+}
+
+.cyl-v3-face:hover .cyl-v3-name {
+  transform: translateX(10px);
+}
+
+.cyl-v3-cat {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.72rem, 0.9vw, 0.86rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.cyl-v3-face.is-front .cyl-v3-cat {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cyl-v3-beam-top,
+.cyl-v3-beam-bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--node-accent, #ffffff) 30%,
+    #ffffff 50%,
+    var(--node-accent, #ffffff) 70%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.cyl-v3-beam-top {
+  top: 0;
+}
+
+.cyl-v3-beam-bot {
+  bottom: 0;
+}
+
+.cyl-v3-face.is-front .cyl-v3-beam-top,
+.cyl-v3-face.is-front .cyl-v3-beam-bot {
+  transform: scaleX(1);
+}
+
+/* -------------------------------------------------------------------------
+   UPGRADE 04 — OPTICAL GLASS APERTURE LENS CYLINDER
+   ------------------------------------------------------------------------- */
+.cyl-v4-viewport {
+  position: relative;
+}
+
+.cyl-v4-lens-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 126px;
+  transform: translateY(-50%);
+  border-top: 1px solid rgba(255, 255, 255, 0.36);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.36);
+  background: radial-gradient(
+      520px circle at var(--lx, 50%) 50%,
+      color-mix(in srgb, var(--skill-accent, #ffffff) 16%, rgba(255, 255, 255, 0.08)),
+      rgba(255, 255, 255, 0.025) 65%
+    );
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cyl-v4-face {
+  border-color: transparent;
+}
+
+.cyl-v4-face:not(.is-front) {
+  filter: blur(1.4px);
+}
+
+.cyl-v4-face.is-front .cyl-v4-name {
+  color: #ffffff;
+  transform: scale(1.06);
+  transform-origin: left center;
+}
+
+.cyl-v4-cat {
+  font-family: 'Boska', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* -------------------------------------------------------------------------
+   UPGRADE 05 — HYPER-VELOCITY WARP CYLINDER + FLOATING EMBLEM BADGE
+   ------------------------------------------------------------------------- */
+.cyl-v5-face .cyl-face-inner {
+  grid-template-columns: 72px auto 1fr auto;
+}
+
+.cyl-v5-rule {
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  transform-origin: left center;
+  transition: background 0.35s ease;
+}
+
+.cyl-v5-face.is-front .cyl-v5-rule {
+  background: linear-gradient(90deg, var(--node-accent, #ffffff), rgba(255, 255, 255, 0.16));
+}
+
+.cyl-v5-face.is-front {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.cyl-v5-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  padding: 1rem 1.35rem;
+  background: rgba(11, 11, 10, 0.9);
+  border: 1px solid color-mix(in srgb, var(--skill-accent, #ffffff) 65%, rgba(255, 255, 255, 0.2));
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  transition: opacity 0.22s ease, scale 0.22s ease;
+}
+
+.cyl-v5-badge.is-visible {
+  opacity: 1;
+  scale: 1;
+}
+
+.cyl-v5-badge-name {
+  font-family: 'Switzer', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   FLOATING SKILLS 5-OPTION SWITCHER HUD
+   ------------------------------------------------------------------------- */
+.skills-opt-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 1.35rem;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.55rem;
+  background: rgba(11, 11, 10, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+}
+
+.skills-opt-switcher a,
+.skills-opt-switcher button {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(244, 244, 241, 0.75);
+  font-family: 'Spline Sans Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.46rem 0.72rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.skills-opt-switcher a:hover,
+.skills-opt-switcher button:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.skills-opt-switcher a.is-active {
+  background: #f4f4f1;
+  border-color: #f4f4f1;
+  color: #070706;
+  font-weight: 600;
+}
+
+.skills-opt-switcher button.is-jump {
+  border-color: rgba(212, 240, 25, 0.55);
+  color: #d4f019;
+}
+
+@keyframes cylWatermarkFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .cyl-face-inner,
+  .cyl-v5-face .cyl-face-inner {
+    grid-template-columns: 48px 1fr;
+  }
+
+  .cyl-cat,
+  .cyl-v5-rule,
+  .cyl-v5-badge {
+    display: none;
+  }
+
+  .skills-opt-switcher {
+    max-width: 94vw;
+    overflow-x: auto;
+  }
+}

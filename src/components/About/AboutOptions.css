@@ -1,0 +1,709 @@
+.ab-opt-stage .about-portrait-stage {
+  justify-content: center;
+  align-items: center;
+  padding-right: 0;
+  padding-top: clamp(90px, 12vh, 140px);
+}
+
+.ab-opt-stage .about-portrait-cutout {
+  height: clamp(620px, 84vh, 920px);
+  max-width: 92vw;
+}
+
+.about-centered-layout {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: clamp(56px, 8vh, 96px) clamp(20px, 2.6vw, 44px) clamp(36px, 5vh, 64px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(24px, 4vh, 48px);
+}
+
+.about-center-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(12px, 2vh, 28px);
+}
+
+.about-center-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 4.5vw, 4.1rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.about-center-title em {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-flank-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) 1fr minmax(0, 350px);
+  align-items: center;
+  gap: clamp(48px, 6vw, 110px);
+}
+
+.about-flank-left,
+.about-flank-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-flank-copy {
+  font-family: var(--font-body);
+  font-size: clamp(1.12rem, 1.42vw, 1.34rem);
+  font-weight: 400;
+  line-height: 1.64;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.005em;
+}
+
+.about-flank-right .about-flank-copy {
+  text-align: right;
+}
+
+.ab-opt-stage {
+  background: transparent;
+}
+
+.ab-title-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0;
+}
+
+.ab-title-mask > span,
+.ab-title-mask > em {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   OPTION 01 — VOLUMETRIC HALO + COORDINATE RAILS + WORD ILLUMINATION
+   ========================================================================== */
+.ab1-rim-halo {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(68vmin, 620px);
+  height: min(68vmin, 620px);
+  margin-left: calc(min(68vmin, 620px) * -0.5);
+  margin-top: calc(min(68vmin, 620px) * -0.5);
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(244, 228, 198, 0.22) 0%,
+    rgba(218, 200, 170, 0.09) 40%,
+    rgba(255, 255, 255, 0.02) 65%,
+    transparent 76%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ab-corner-meta {
+  position: absolute;
+  top: clamp(22px, 3vh, 36px);
+  z-index: 9;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(238, 224, 198, 0.56);
+  pointer-events: none;
+}
+
+.ab-corner-meta--tl {
+  left: clamp(24px, 3.6vw, 52px);
+}
+
+.ab-corner-meta--tr {
+  right: clamp(24px, 3.6vw, 52px);
+}
+
+.ab1-rule-bar {
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin-bottom: 18px;
+  background: linear-gradient(to right, rgba(238, 224, 198, 0.8), transparent);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.ab1-rule-bar--right {
+  align-self: flex-end;
+  background: linear-gradient(to left, rgba(238, 224, 198, 0.8), transparent);
+  transform-origin: right center;
+}
+
+.ab-word-token {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   OPTION 02 — CINEMATIC SPOTLIGHT CONE + ORBITAL RING + 3-ACT SPLIT
+   ========================================================================== */
+.ab2-spotlight-cone {
+  position: absolute;
+  top: -8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(64vw, 820px);
+  height: 112%;
+  z-index: 3;
+  clip-path: polygon(36% 0%, 64% 0%, 96% 100%, 4% 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 228, 200, 0.14) 0%,
+    rgba(232, 218, 192, 0.06) 45%,
+    rgba(255, 255, 255, 0.01) 80%,
+    transparent 100%
+  );
+  transform-origin: top center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ab2-orbital-ring {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(76vmin, 700px);
+  height: min(76vmin, 700px);
+  margin-left: calc(min(76vmin, 700px) * -0.5);
+  margin-top: calc(min(76vmin, 700px) * -0.5);
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ab2-flank-card {
+  position: relative;
+  padding-left: 20px;
+}
+
+.ab2-flank-right.ab2-flank-card {
+  padding-left: 0;
+  padding-right: 20px;
+  align-items: flex-end;
+}
+
+.ab2-vertical-bar {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(238, 224, 198, 0.85),
+    rgba(238, 224, 198, 0.14)
+  );
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.ab2-vertical-bar--left {
+  left: 0;
+}
+
+.ab2-vertical-bar--right {
+  right: 0;
+}
+
+.ab2-act-label {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: rgba(238, 224, 198, 0.72);
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   OPTION 03 — KINETIC WATERMARK TRACKS + ARCHITECTURAL SHUTTER HALO
+   ========================================================================== */
+.ab3-marquee-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(80px, 14vh, 140px) 0;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ab3-marquee-row {
+  display: flex;
+  width: max-content;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(4.2rem, 11vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 222, 198, 0.08);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.ab3-shutter-ring {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(64vmin, 580px);
+  height: min(64vmin, 580px);
+  margin-left: calc(min(64vmin, 580px) * -0.5);
+  margin-top: calc(min(64vmin, 580px) * -0.5);
+  z-index: 3;
+  border-radius: 50%;
+  border: 1px solid rgba(238, 224, 198, 0.22);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(242, 226, 198, 0.14) 0%,
+    rgba(200, 184, 154, 0.04) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ab3-horizon-tick {
+  position: absolute;
+  top: 52%;
+  left: 4%;
+  right: 4%;
+  height: 1px;
+  z-index: 3;
+  background: linear-gradient(
+    to right,
+    rgba(238, 224, 198, 0.28),
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 255, 255, 0.04) 60%,
+    rgba(238, 224, 198, 0.28)
+  );
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ab3-flank-panel {
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, rgba(16, 16, 15, 0.56), rgba(8, 8, 7, 0.32));
+  backdrop-filter: blur(8px);
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   UPGRADED ARCHITECTURAL DOSSIER (Unified Monochrome & Champagne Polish)
+   ========================================================================== */
+.ab-opt-dossier-wrap {
+  position: relative;
+  z-index: 10;
+  background: #080807;
+  border-top: 1px solid rgba(238, 224, 198, 0.14);
+  padding: clamp(80px, 11vh, 128px) clamp(36px, 5.5vw, 84px);
+}
+
+.ab-opt-dossier-grid,
+.ab-opt-pillars-list {
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+.ab-opt-dossier-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.42fr;
+  gap: clamp(36px, 5vw, 72px);
+  padding-bottom: 68px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ab-opt-dossier-eyebrow {
+  display: block;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(238, 224, 198, 0.62);
+  margin-bottom: 18px;
+}
+
+.ab-opt-dossier-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab-opt-dossier-tab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ab-opt-dossier-tab:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.ab-opt-dossier-tab.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #080807;
+}
+
+.ab-tab-num {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  opacity: 0.68;
+}
+
+.ab-tab-label {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.ab-opt-chapter-heading {
+  font-family: 'Boska', var(--font-serif), serif;
+  font-size: clamp(1.95rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.14;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.ab-opt-chapter-body {
+  font-family: 'Switzer', var(--font-body), sans-serif;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.68);
+  max-width: 700px;
+}
+
+.ab-opt-pillars-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ab-opt-pillar-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1.1fr 1.6fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 34px 0;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.ab-opt-pillar-row:hover {
+  transform: translateX(8px);
+}
+
+.ab-opt-pillar-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  transform-origin: left center;
+}
+
+.ab-opt-pillar-code {
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgba(238, 224, 198, 0.78);
+}
+
+.ab-opt-pillar-title {
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.ab-opt-pillar-desc {
+  font-family: 'Switzer', var(--font-body), sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.ab-opt-pillar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ab-opt-pillar-tools span {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ab-opt-stage .about-center-header {
+  width: 100%;
+}
+
+/* ==========================================================================
+   3 FOUNDER NAME & ROLE HEADER OPTIONS (Font, Hierarchy & Placement)
+   ========================================================================== */
+
+/* Name Option 01 — Asymmetric Top-Left Editorial Monograph (Boska + Spline Mono) */
+.ab-hdr-opt1 {
+  width: 100%;
+  max-width: 760px;
+  align-self: flex-start;
+  text-align: left;
+  padding-top: clamp(4px, 1vh, 14px);
+}
+
+.ab-hdr1-name {
+  font-family: 'Boska', var(--font-serif), serif;
+  font-weight: 500;
+  font-size: clamp(2.65rem, 5vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  will-change: transform, opacity;
+}
+
+.ab-hdr1-name em {
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(242, 226, 196, 0.94);
+}
+
+.ab-hdr1-rule {
+  display: block;
+  width: clamp(180px, 34vw, 420px);
+  height: 1px;
+  margin: 16px 0 14px;
+  transform-origin: left center;
+  background: linear-gradient(to right, rgba(238, 224, 198, 0.8), transparent);
+  will-change: transform;
+}
+
+.ab-hdr1-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Name Option 02 — Wide Split Pillars (Antonio Condensed) + Floating Instrument Serif */
+.ab-hdr-opt2 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 20px);
+}
+
+.ab-hdr2-pillars {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.ab-hdr2-word {
+  font-family: 'Antonio', var(--font-condensed), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.35rem, 5.2vw, 5.1rem);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f4f1ea;
+  will-change: transform, opacity;
+}
+
+.ab-hdr2-role {
+  font-family: 'Instrument Serif', var(--font-serif), serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1;
+  color: rgba(242, 226, 196, 0.94);
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+  will-change: letter-spacing, opacity;
+}
+
+/* Name Option 03 — Subtle Top Serif Crown + Bottom-Center Sculptural Crest (Clash Display) */
+.ab-hdr-opt3 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ab-hdr3-role-crown {
+  font-family: 'Cormorant Garamond', var(--font-serif), serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  letter-spacing: 0.08em;
+  color: rgba(242, 226, 196, 0.88);
+  will-change: transform, opacity;
+}
+
+.ab-hdr3-bottom-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 4.2vh, 46px);
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(94vw, 1320px);
+  text-align: center;
+  padding: 16px 20px 6px;
+  background: radial-gradient(ellipse 65% 85% at 50% 60%, rgba(8, 8, 7, 0.78) 0%, transparent 100%);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ab-hdr3-name {
+  font-family: 'Clash Display', var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.15rem, 4.9vw, 4.75rem);
+  line-height: 0.96;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.92);
+}
+
+.ab-hdr3-mono {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(238, 224, 198, 0.74);
+}
+
+/* Switcher Pill Upgrade: Supports Both Stage Options & Name Layout Options */
+.about-opt-switcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(12, 12, 11, 0.93);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: 'Spline Sans Mono', var(--font-mono), monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+}
+
+.about-opt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.about-opt-group-label {
+  color: rgba(238, 224, 198, 0.56);
+  margin-right: 4px;
+}
+
+.about-opt-switcher a,
+.about-opt-switcher button {
+  padding: 5px 9px;
+  color: rgba(255, 255, 255, 0.74);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.about-opt-switcher a.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.about-opt-switcher button {
+  border: 1px solid rgba(238, 224, 198, 0.35);
+  color: rgba(238, 224, 198, 0.92);
+}
+
+.about-opt-switcher a:hover:not(.is-active),
+.about-opt-switcher button:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 1040px) {
+  .ab-hdr2-pillars {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .ab-hdr3-bottom-anchor {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin-top: 16px;
+  }
+
+  .ab-opt-dossier-grid,
+  .ab-opt-pillar-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ab-opt-pillar-tools {
+    justify-content: flex-start;
+  }
+
+  .ab-corner-meta {
+    display: none;
+  }
+
+  .ab2-flank-right.ab2-flank-card {
+    padding-right: 0;
+    padding-left: 20px;
+    align-items: flex-start;
+  }
+
+  .ab2-vertical-bar--right {
+    right: auto;
+    left: 0;
+  }
+}

@@ -1,0 +1,316 @@
+.au-root {
+  --au-carbon: #0a0b0d;
+  --au-rosso: #e10600;
+  --au-yellow: #ffd100;
+  --au-white: #f5f5f7;
+  --au-muted: #8b8d94;
+  --au-line: rgba(255, 255, 255, 0.14);
+
+  background: var(--au-carbon);
+  color: var(--au-white);
+  font-family: 'IBM Plex Mono', monospace;
+  min-height: 100vh;
+  cursor: auto;
+}
+
+.au-root a,
+.au-root button {
+  cursor: pointer;
+}
+
+.au-pitwall {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 28px;
+  background: rgba(10, 11, 13, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--au-rosso);
+  font-size: 11px;
+}
+
+.au-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.au-rosso-bar {
+  width: 6px;
+  height: 18px;
+  background: var(--au-rosso);
+}
+
+.au-rpm-hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.au-rpm-bar {
+  width: 140px;
+  height: 7px;
+  background: #1c1e24;
+  overflow: hidden;
+}
+
+.au-rpm-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d26a, var(--au-yellow), var(--au-rosso));
+  transition: width 0.08s linear;
+}
+
+.au-gear {
+  color: var(--au-yellow);
+  font-weight: 700;
+}
+
+.au-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.au-nav button {
+  color: var(--au-muted);
+}
+
+.au-nav button:hover {
+  color: var(--au-rosso);
+}
+
+.au-hero {
+  position: relative;
+  min-height: calc(100vh - 50px);
+  padding: 56px 28px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--au-line);
+  overflow: hidden;
+}
+
+.au-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.au-hero-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.25fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.au-kicker {
+  display: block;
+  font-size: 11px;
+  color: var(--au-yellow);
+  margin-bottom: 14px;
+}
+
+.au-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.4rem, 7.8vw, 7.4rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.au-title span {
+  color: var(--au-rosso);
+}
+
+.au-manifesto {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--au-muted);
+  max-width: 520px;
+  margin-bottom: 26px;
+}
+
+.au-btn-rosso {
+  padding: 15px 28px;
+  background: var(--au-rosso);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  transform: skewX(-10deg);
+}
+
+.au-cockpit-frame {
+  position: relative;
+  border: 1px solid var(--au-line);
+  background: repeating-linear-gradient(
+    -45deg,
+    #111318,
+    #111318 8px,
+    #15181f 8px,
+    #15181f 16px
+  );
+  padding: 18px 18px 0;
+}
+
+.au-aero-stripe {
+  height: 4px;
+  background: var(--au-rosso);
+  margin-bottom: 10px;
+}
+
+.au-cockpit-frame img {
+  width: 100%;
+  max-height: 410px;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.au-cockpit-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--au-line);
+  font-size: 10px;
+}
+
+.au-yellow {
+  color: var(--au-yellow);
+}
+
+.au-section,
+.au-footer {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 76px 28px;
+  border-bottom: 1px solid var(--au-line);
+}
+
+.au-sec-tag {
+  font-size: 11px;
+  color: var(--au-rosso);
+  margin-bottom: 26px;
+}
+
+.au-bio {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  line-height: 1.35;
+}
+
+.au-sectors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.au-sector-row {
+  display: grid;
+  grid-template-columns: 110px 130px 1fr 70px 110px;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid var(--au-line);
+  background: #12141a;
+}
+
+.au-sector-row:hover {
+  border-color: var(--au-rosso);
+}
+
+.au-sec-badge {
+  background: var(--au-rosso);
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.au-sector-row img {
+  width: 130px;
+  height: 76px;
+  object-fit: cover;
+}
+
+.au-sector-row h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 26px;
+}
+
+.au-sector-row p {
+  font-size: 12px;
+  color: var(--au-muted);
+}
+
+.au-lap-time {
+  color: var(--au-yellow);
+  font-size: 12px;
+}
+
+.au-pit-go {
+  color: var(--au-rosso);
+  font-size: 11px;
+  text-align: right;
+}
+
+.au-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.au-spec-tile {
+  border: 1px solid var(--au-line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.au-spec-tile span,
+.au-spec-tile small {
+  font-size: 10px;
+  color: var(--au-rosso);
+}
+
+.au-footer-cta {
+  display: block;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  color: var(--au-yellow);
+  margin-bottom: 22px;
+}
+
+.au-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+}
+
+.au-socials {
+  display: flex;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .au-rpm-hud,
+  .au-nav,
+  .au-clock {
+    display: none;
+  }
+  .au-hero-grid,
+  .au-sector-row {
+    grid-template-columns: 1fr;
+  }
+}

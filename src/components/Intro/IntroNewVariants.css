@@ -1,0 +1,399 @@
+/* ==========================================================================
+   IntroNewVariants — Options 04 - 08 Architectural Obsidian Chrome Suite
+   ========================================================================== */
+.inv-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.inv-center-lockup {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   OPTION 04 — CHRONOGRAPH IRIS APERTURE
+   ========================================================================== */
+.inv-iris-rings {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86vw, 780px);
+  height: min(86vw, 780px);
+  z-index: 3;
+}
+
+.inv-iris-telemetry {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(84px, 14vh, 130px);
+  transform: translateX(-50%);
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.inv-iris-blades {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 680px);
+  height: min(84vw, 680px);
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.inv-iris-blade {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58%;
+  height: 58%;
+  transform-origin: 0% 0%;
+  will-change: transform, opacity;
+}
+
+.inv-iris-blade-face {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(142deg, #16161a 0%, #070709 62%, #121216 100%);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  clip-path: polygon(0 0, 100% 18%, 74% 100%, 0 84%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+}
+
+/* ==========================================================================
+   OPTION 05 — AUTOGRAPH CALLIGRAPHER
+   ========================================================================== */
+.inv-ruler {
+  position: absolute;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+}
+
+.inv-ruler--x {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform-origin: center center;
+}
+
+.inv-ruler--y {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform-origin: center center;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+}
+
+.inv-sig-crown {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(270px, 34vw, 500px);
+  aspect-ratio: 731 / 517;
+  z-index: 6;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.22));
+  will-change: transform, opacity;
+}
+
+.inv-sig-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.inv-sig-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  margin-top: -120px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 36px rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   OPTION 06 — MERCURY CONSTELLATION
+   ========================================================================== */
+.inv-mercury-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.inv-mercury-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.42) 32%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  z-index: 4;
+  opacity: 0;
+}
+
+.inv-mercury-laser {
+  position: absolute;
+  left: 10vw;
+  right: 10vw;
+  top: 50%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #ffffff 50%, transparent 100%);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.85);
+  z-index: 6;
+  transform-origin: center center;
+  opacity: 0;
+}
+
+.inv-coord-badge {
+  position: absolute;
+  right: clamp(24px, 4.2vw, 56px);
+  bottom: clamp(22px, 3.8vh, 40px);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   OPTION 07 — MONOLITH BLUEPRINT FOLD
+   ========================================================================== */
+.inv-stage--monolith {
+  perspective: 1450px;
+}
+
+.inv-monolith-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse 48% 85% at 50% 50%,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    transparent 78%
+  );
+  opacity: 0;
+}
+
+.inv-monolith-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  transform-style: preserve-3d;
+}
+
+.inv-monolith-col {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(96px, 14vh, 132px) 14px clamp(76px, 12vh, 108px);
+  background: linear-gradient(180deg, #0b0b0e 0%, #050507 52%, #0e0e12 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.inv-col-index {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.inv-col-ticker {
+  position: relative;
+  align-self: center;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.24);
+  white-space: nowrap;
+}
+
+.inv-col-ticker.is-up {
+  animation: invTickerUp 7s linear infinite;
+}
+
+.inv-col-ticker.is-down {
+  animation: invTickerDown 7s linear infinite;
+}
+
+@keyframes invTickerUp {
+  0% {
+    transform: translateY(15%);
+  }
+  100% {
+    transform: translateY(-25%);
+  }
+}
+
+@keyframes invTickerDown {
+  0% {
+    transform: translateY(-25%);
+  }
+  100% {
+    transform: translateY(15%);
+  }
+}
+
+/* ==========================================================================
+   OPTION 08 — PRISM HORIZON SHUTTER
+   ========================================================================== */
+.inv-prism-aurora {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: clamp(220px, 44vh, 420px);
+  transform: translateY(-50%);
+  z-index: 3;
+  background: radial-gradient(
+    ellipse 72% 64% at 50% 50%,
+    rgba(220, 232, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 76%
+  );
+  filter: blur(22px);
+  opacity: 0;
+}
+
+.inv-prism-filament {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  z-index: 7;
+  background: linear-gradient(90deg, transparent 4%, #ffffff 50%, transparent 96%);
+  box-shadow: 0 0 22px 4px rgba(255, 255, 255, 0.72);
+  transform-origin: center center;
+}
+
+.inv-shutter-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.2vh;
+  background: #040406;
+  z-index: 6;
+  will-change: transform;
+}
+
+.inv-shutter-panel--top {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.inv-shutter-panel--bot {
+  bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.inv-brackets-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(300px, 46vw, 640px);
+  height: clamp(190px, 32vh, 300px);
+  transform: translate(-50%, -50%);
+  z-index: 7;
+}
+
+.inv-bracket {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(255, 255, 255, 0.54);
+  border-style: solid;
+}
+
+.inv-bracket--tl {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.inv-bracket--tr {
+  top: 0;
+  right: 0;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.inv-bracket--bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.inv-bracket--br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.inv-prism-logo-box {
+  position: relative;
+}
+
+.inv-prism-scan-bar {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  width: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 22px 4px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .inv-monolith-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,616 @@
+/* ==========================================================================
+   IntroCurtain — 3 Faithful Monochrome Chrome Preloader Experiences
+   01. Typographic Collapse | 02. Grid Displacement | 03. Cinematic Flow
+   ========================================================================== */
+.ic-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Switzer', var(--font-display), sans-serif;
+  user-select: none;
+}
+
+.ic-obsidian-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 58% 42%, #111114 0%, #060608 55%, #020203 100%);
+  z-index: 0;
+}
+
+.ic-blueprint-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 16.666vw 25vh;
+  opacity: 0.72;
+}
+
+.ic-webgl-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Top-Left Caption Matching Reference Images */
+.ic-option-header {
+  position: absolute;
+  top: clamp(22px, 3.8vh, 42px);
+  left: clamp(24px, 4.2vw, 56px);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.ic-option-title {
+  margin: 0 0 10px;
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.ic-option-code {
+  color: rgba(255, 255, 255, 0.62);
+  margin-right: 6px;
+  font-family: var(--font-mono);
+}
+
+.ic-option-sub {
+  margin: 0;
+  max-width: 240px;
+  font-size: clamp(0.76rem, 0.9vw, 0.86rem);
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* Authentic Chrome-Shaded Grata® Wordmark via PNG Alpha Mask */
+.ic-handoff-logo {
+  position: relative;
+  display: inline-block;
+  width: clamp(220px, 23vw, 355px);
+  aspect-ratio: 497 / 208;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.24))
+    drop-shadow(0 18px 40px rgba(0, 0, 0, 0.92));
+}
+
+.ic-handoff-logo--chrome {
+  width: clamp(240px, 26vw, 410px);
+}
+
+.ic-chrome-logo-mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: url('/grata-logo-white.png');
+  mask-image: url('/grata-logo-white.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  background: linear-gradient(
+    115deg,
+    #d6d9e0 0%,
+    #ffffff 24%,
+    #ebedf2 46%,
+    #ffffff 68%,
+    #cfd3dc 100%
+  );
+  background-size: 220% 100%;
+  filter: contrast(1.06) drop-shadow(0 0 20px rgba(255, 255, 255, 0.22));
+  animation: icChromeSheen 3.8s ease-in-out infinite;
+}
+
+.ic-logo-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: high-quality;
+  opacity: 0.32;
+}
+
+@keyframes icChromeSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.ic-tagline {
+  margin: clamp(10px, 1.5vh, 16px) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(0.84rem, 1.15vw, 1.08rem);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+  will-change: transform, opacity;
+}
+
+.ic-tagline--flow {
+  margin-top: clamp(8px, 1.2vh, 14px);
+}
+
+/* Razor 4-Point Crosshair White Star Flare */
+.ic-star-flare {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ic-flare-h {
+  position: absolute;
+  left: -46px;
+  top: -0.75px;
+  width: 92px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #ffffff 50%, transparent 100%);
+  filter: drop-shadow(0 0 6px #ffffff);
+}
+
+.ic-flare-v {
+  position: absolute;
+  left: -0.75px;
+  top: -34px;
+  width: 1.5px;
+  height: 68px;
+  background: linear-gradient(180deg, transparent 0%, #ffffff 50%, transparent 100%);
+  filter: drop-shadow(0 0 6px #ffffff);
+}
+
+.ic-flare-core {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.65) 45%, transparent 100%);
+  box-shadow: 0 0 22px 6px rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================================================
+   OPTION 01 — TYPOGRAPHIC COLLAPSE
+   ========================================================================== */
+.ic-collapse-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ic-collapse-letter-wrap {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity, filter;
+}
+
+.ic-collapse-glyph {
+  font-family: 'Satoshi', 'Switzer', sans-serif;
+  font-weight: 900;
+  font-size: clamp(7rem, 20.5vw, 19rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(182, 185, 192, 0.72) 45%,
+    rgba(36, 36, 40, 0.9) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ic-collapse-glyph--echo {
+  position: absolute;
+  transform: translate(-18%, 2%);
+  filter: blur(11px);
+  opacity: 0.55;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.85));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ic-flare--glyph {
+  position: absolute;
+  left: 6%;
+  bottom: 12%;
+}
+
+.ic-collapse-burst {
+  position: absolute;
+  width: clamp(160px, 24vw, 320px);
+  height: clamp(60px, 8vw, 110px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 38%,
+    transparent 74%
+  );
+  filter: blur(10px);
+  opacity: 0;
+}
+
+.ic-center-lockup--collapse {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding-top: 8vh;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   OPTION 02 — GRID DISPLACEMENT
+   ========================================================================== */
+.ic-grid-center-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ic-grid-pair-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(106px, 14vw, 180px);
+}
+
+.ic-grid-grata-front {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: clamp(168px, 22.5vw, 336px);
+}
+
+.ic-grid-pair-divider {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 1.5px;
+  height: clamp(58px, 6.8vw, 104px);
+  transform-origin: center center;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.94) 22%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.94) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.55);
+  will-change: transform, opacity;
+}
+
+.ic-grid-partner-back {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: clamp(188px, 26vw, 388px);
+  aspect-ratio: 1848 / 468;
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.28))
+    drop-shadow(0 18px 42px rgba(0, 0, 0, 0.94));
+  will-change: transform, opacity, clip-path;
+}
+
+.ic-chrome-logo-mask--oneofone {
+  -webkit-mask-image: url('/one-of-one-white.png');
+  mask-image: url('/one-of-one-white.png');
+}
+
+.ic-flare--logo-tl {
+  position: absolute;
+  left: 33%;
+  top: 26%;
+  transform: scale(0.88);
+}
+
+.ic-flare--logo-mid {
+  position: absolute;
+  left: 53%;
+  top: 31%;
+  transform: scale(0.66);
+}
+
+.ic-grid-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  perspective: 1150px;
+  pointer-events: none;
+}
+
+.ic-grid-matrix {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  transform-style: preserve-3d;
+}
+
+.ic-grid-tile {
+  position: relative;
+  transform-style: preserve-3d;
+  background: linear-gradient(155deg, #101014 0%, #050507 52%, #0c0c10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  will-change: transform, opacity;
+}
+
+.ic-tile-bevel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Razor specular white rim catchlight on displacing cube edges */
+.ic-grid-tile--rim0 .ic-tile-bevel {
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.85);
+}
+
+.ic-grid-tile--rim1 .ic-tile-bevel {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.ic-grid-tile--rim2 .ic-tile-bevel {
+  box-shadow:
+    inset -2px 1.5px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ic-grid-tile--rim3 .ic-tile-bevel {
+  box-shadow:
+    inset 2px -1.5px 0 rgba(255, 255, 255, 0.36),
+    inset -1px 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ic-flare--tile {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   OPTION 03 — CINEMATIC FLOW
+   ========================================================================== */
+.ic-flow-sky-arc {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 46vh;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ic-flow-diagonal-beam {
+  position: absolute;
+  left: 24vw;
+  bottom: -6vh;
+  width: 72vw;
+  height: 1.5px;
+  z-index: 4;
+  transform-origin: left center;
+  transform: rotate(-37deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.45) 36%,
+    transparent 82%
+  );
+  filter: blur(0.4px) drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+  pointer-events: none;
+}
+
+.ic-flow-floating-flare {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ic-flow-lockup {
+  position: absolute;
+  left: clamp(28px, 14.5vw, 240px);
+  top: 47%;
+  transform: translateY(-50%);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.ic-flow-reveal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity, clip-path;
+}
+
+/* ==========================================================================
+   BOTTOM HUD — Progress Track Bottom-Left + Subtle Skip Action
+   ========================================================================== */
+.ic-hud-bottom {
+  position: absolute;
+  left: clamp(24px, 4.2vw, 56px);
+  right: clamp(24px, 4.2vw, 56px);
+  bottom: clamp(22px, 3.8vh, 40px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ic-progress-cluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ic-progress-track {
+  position: relative;
+  width: clamp(160px, 24vw, 310px);
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ic-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), #ffffff);
+  transform-origin: left center;
+  transform: scaleX(0.02);
+  will-change: transform;
+}
+
+.ic-progress-pct {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.66);
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+}
+
+.ic-skip-btn {
+  position: absolute;
+  top: clamp(22px, 3.8vh, 42px);
+  right: clamp(24px, 4.2vw, 56px);
+  z-index: 20;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 12, 14, 0.6);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.ic-skip-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   FLOATING LIVE INTRO MOCKUP SWITCHER (Bottom-Right when ?introOption=...)
+   ========================================================================== */
+.intro-opt-switcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9800;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(10, 10, 12, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+}
+
+.intro-opt-switcher a,
+.intro-opt-switcher button {
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.74);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.intro-opt-switcher a:hover,
+.intro-opt-switcher button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.intro-opt-switcher a.is-active {
+  background: #ffffff;
+  color: #08080a;
+  font-weight: 600;
+}
+
+.intro-opt-switcher .is-replay {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.intro-opt-switcher .is-apply {
+  background: rgba(212, 240, 25, 0.16);
+  border-color: rgba(212, 240, 25, 0.55);
+  color: #d4f019;
+  font-weight: 600;
+}
+
+.intro-opt-switcher .is-apply:hover {
+  background: #d4f019;
+  color: #08080a;
+}
+
+@media (max-width: 768px) {
+  .ic-grid-matrix {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+  }
+
+  .ic-flow-lockup {
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+  }
+
+  .intro-opt-switcher {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: center;
+  }
+}
